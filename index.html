@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of the Yoga Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f5f8fb;--surface:#ffffff;--ink:#14273a;--muted:#566779;--line:#d8e1ea;--accent:#0F4C80;--on-accent:#ffffff;--series:#277AB9;--band:#cfe3f4;--grid:#e3eaf1;--ref:#16803f;
+  --display:"Poppins","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1620;--surface:#15212e;--ink:#e7eef6;--muted:#9db0c3;--line:#293a4c;--accent:#8fc6f1;--on-accent:#0d1620;--series:#5aa9e0;--band:#1f3c57;--grid:#22313f;--ref:#4fd08a;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.yc{max-width:1180px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:36px}
+.yc h1,.yc h2{font-family:var(--display);font-weight:600;margin:0;line-height:1.2;text-wrap:balance}
+.yc h1{font-size:clamp(28px,4.2vw,40px);color:var(--accent)}
+.yc h2{font-size:20px}
+.yc p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{font-size:18px;max-width:70ch}
+.sub{color:var(--muted);max-width:75ch}
+.sec{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.label{color:var(--muted);font-size:13px}
+.big{font-family:var(--display);font-weight:600;font-size:30px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.15}
+.foot{color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.group{display:flex;flex-direction:column;gap:6px}
+.segs{display:flex;flex-wrap:wrap;gap:4px}
+.seg{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.seg[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.seg:disabled{opacity:.4;cursor:not-allowed}
+.seg:focus-visible,.input:focus-visible,.check input:focus-visible{outline:2px solid var(--series);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.chart{position:relative;min-height:120px;min-width:0}
+.chart.tall{min-height:260px}
+.chart svg{display:block;max-width:100%}
+.tick{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;font-family:var(--body)}
+.rowlabel{fill:var(--ink);font-size:15px;font-family:var(--body)}
+.rowval{fill:var(--ink);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;font-family:var(--body)}
+.grid{stroke:var(--grid);stroke-width:1}
+.bandfill{fill:var(--band)}
+.medfill,.barfill,.dot{fill:var(--series)}
+.dot{stroke:var(--bg);stroke-width:2}
+.line{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round}
+.area{fill:var(--series);opacity:.16}
+.ref{stroke:var(--ref);stroke-width:1.5;stroke-dasharray:3 3}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.14);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--ink);max-width:260px;z-index:3}
+.key{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:13px}
+.key span{display:flex;align-items:center;gap:6px}
+.swband{width:18px;height:12px;border-radius:3px;background:var(--band);display:inline-block}
+.swmed{width:3px;height:16px;background:var(--series);display:inline-block}
+.stand{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.input{font:inherit;width:110px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.answer{font-size:18px;font-weight:600}
+.check{display:flex;align-items:center;gap:8px;font-size:14px}
+.notes{color:var(--muted);font-size:14px;line-height:1.6}
+.notes summary{cursor:pointer;color:var(--ink)}
+.notes p{margin:8px 0;max-width:80ch}
+.asof{color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="yc">
+
+  <header class="sec">
+    <span class="eyebrow">Yoga User Group</span>
+    <h1>State of the Yoga community</h1>
+    <p class="lede">In <span data-v="totals.quarter">Q3 2026</span>, <b data-v="totals.clients" data-f="int"></b> clients ran <b data-v="totals.invoices" data-f="int"></b> invoices through Yoga. On purchase order invoices, the typical client now posts about 50% with no human touch. Non-PO invoices are where most of the community still has room to grow.</p>
+  </header>
+
+  <section class="tiles" aria-label="Headline figures">
+    <div class="card"><span class="label">Clients in the community</span><span class="big" data-v="totals.clients" data-f="int"></span><span class="foot">With invoices in the quarter</span></div>
+    <div class="card"><span class="label">Invoices in the quarter</span><span class="big" data-v="totals.invoices" data-f="int"></span><span class="foot"><span data-v="totals.po_share" data-f="pct"></span> on a purchase order</span></div>
+    <div class="card"><span class="label">PO invoices touchless, community median</span><span class="big" data-v="band.All clients|PO|touchless.median" data-f="pct"></span><span class="foot">Posted with no human change to any field</span></div>
+    <div class="card"><span class="label">Clients at 60% or better on PO invoices</span><span class="big"><span data-v="totals.po_touchless_60" data-f="int"></span> of <span data-v="totals.po_clients" data-f="int"></span></span><span class="foot">Touchless rate, PO invoices</span></div>
+  </section>
+
+  <div class="controls">
+    <div class="group"><span class="label">Measure</span>
+      <div class="segs" role="group" aria-label="Measure">
+        <button type="button" class="seg" data-metric="touchless" aria-pressed="true">Touchless</button>
+        <button type="button" class="seg" data-metric="stp" aria-pressed="false">Straight-through (STP)</button>
+        <button type="button" class="seg" data-metric="changes" aria-pressed="false">Human changes per invoice</button>
+      </div>
+    </div>
+    <div class="group"><span class="label">Invoice type</span>
+      <div class="segs" role="group" aria-label="Invoice type">
+        <button type="button" class="seg" data-scope="PO" aria-pressed="true">PO</button>
+        <button type="button" class="seg" data-scope="Non-PO" aria-pressed="false">Non-PO</button>
+        <button type="button" class="seg" data-scope="All" aria-pressed="false">All invoices</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>Where the community sits: <span class="metric-name">Touchless</span></h2>
+    <p class="sub">Each bar is the middle 50% of clients for the quarter, and the line is the median. A client is compared on PO invoices and Non-PO invoices separately, so nobody is marked down for their invoice mix.</p>
+    <div class="key"><span><i class="swband"></i>Middle 50% of clients</span><span><i class="swmed"></i>Median, printed at right</span></div>
+    <div class="chart" id="range"></div>
+  </section>
+
+  <section class="two">
+    <div class="sec">
+      <h2>Month by month: <span class="metric-name">Touchless</span>, <span class="scope-name">PO invoices</span></h2>
+      <p class="sub">The community median for each month, with the middle 50% shaded. The latest month is still settling as invoices finish processing.</p>
+      <div class="chart tall" id="trend"></div>
+    </div>
+    <div class="sec">
+      <h2>How clients spread on touchless: <span class="scope-name">PO invoices</span></h2>
+      <p class="sub">The number of clients in each touchless range for the quarter.</p>
+      <div class="chart" id="spread"></div>
+    </div>
+  </section>
+
+  <section class="sec card">
+    <h2>Where do you stand?</h2>
+    <p class="sub">Type your own figure for <span class="metric-name">Touchless</span> on <span class="scope-name">PO invoices</span>. You will find it in your Yoga reports under STP and Touches. Nothing you type is saved or sent.</p>
+    <div class="stand">
+      <label class="label" for="yours">Your figure</label>
+      <input class="input" id="yours" type="number" min="0" step="0.1" inputmode="decimal" aria-describedby="unit">
+      <span class="label" id="unit">%</span>
+      <span class="answer" id="answer" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="sec">
+      <h2>First-year and established clients</h2>
+      <p class="sub">Touchless across all invoices. First-year clients sit at a median of <b data-v="band.First-year clients|All|touchless.median" data-f="pct"></b> and established clients at <b data-v="band.Established clients|All|touchless.median" data-f="pct"></b>.</p>
+      <label class="check" id="iofm-wrap" for="iofm" hidden><input type="checkbox" id="iofm" checked> Show the IOFM reference for service organizations</label>
+      <div class="chart" id="stages"></div>
+    </div>
+    <div class="sec">
+      <h2>The Non-PO opportunity</h2>
+      <p class="sub">A small group of clients has automated Non-PO invoices. Their approach is the subject of an upcoming client spotlight.</p>
+      <div class="tiles">
+        <div class="card"><span class="label">Non-PO touchless above 30%</span><span class="big"><span data-v="totals.nonpo_touchless_30" data-f="int"></span> of <span data-v="totals.nonpo_clients" data-f="int"></span></span><span class="foot">Clients</span></div>
+        <div class="card"><span class="label">Non-PO straight-through turned on</span><span class="big"><span data-v="totals.nonpo_stp_on" data-f="int"></span> of <span data-v="totals.nonpo_stp_clients" data-f="int"></span></span><span class="foot">Clients</span></div>
+      </div>
+    </div>
+  </section>
+
+  <details class="notes">
+    <summary>How these figures are worked out, and who is counted</summary>
+    <p><b>Touchless</b> is the share of processed invoices that no person changed a field on. <b>Straight-through (STP)</b> is the share of completed invoices that Yoga routed to payment or posting by itself. <b>Human changes per invoice</b> is the number of fields a person changed, divided by all invoices received. These are the same calculations as the STP and Touches report inside Yoga.</p>
+    <p><b>Anonymity.</b> Every figure is a median, a middle 50% or a count across clients. No client is named, no individual client's figure is shown, and nothing is shown for a group of fewer than 5 clients.</p>
+    <p><b>Who is counted.</b> Clients with at least 300 invoices created in the quarter. A client needs at least 100 invoices of a type to be counted for that type, so the number of clients differs between PO and Non-PO. Clients that only run packing slips are not part of these invoice figures.</p>
+    <p><b>First-year and established.</b> A client is first-year if their first completed invoice was less than 1 year before the quarter ended.</p>
+    <p id="iofm-note" hidden><b>IOFM reference.</b> The Institute of Finance and Management bands for the touchless invoice processing rate at service organizations, from its May 2026 post-automation metrics.</p>
+  </details>
+
+  <p class="asof" id="asof"></p>
+</main>
+
+<script>
+// To refresh for a new quarter, replace the DATA line below. Nothing else needs to change.
+const DATA = {"period":"invoices created July 1 to September 30, 2026, with monthly figures through October 2026","updated":"November 16, 2026","totals":[{"quarter":"Q3 2026","clients":25,"invoices":756856,"po_share":57.6,"po_clients":23,"po_touchless_60":10,"nonpo_clients":25,"nonpo_touchless_30":6,"nonpo_stp_clients":25,"nonpo_stp_on":5}],"bands":[{"key":"All clients|PO|touchless","group":"All clients","scope":"PO","metric":"touchless","clients":23,"p25":32.7,"median":51.1,"p75":64},{"key":"All clients|PO|stp","group":"All clients","scope":"PO","metric":"stp","clients":23,"p25":18.1,"median":39.7,"p75":61.2},{"key":"All clients|PO|changes","group":"All clients","scope":"PO","metric":"changes","clients":23,"p25":1.46,"median":1.82,"p75":2.85},{"key":"All clients|Non-PO|touchless","group":"All clients","scope":"Non-PO","metric":"touchless","clients":25,"p25":0,"median":0.3,"p75":12},{"key":"All clients|Non-PO|stp","group":"All clients","scope":"Non-PO","metric":"stp","clients":25,"p25":0,"median":0,"p75":0},{"key":"All clients|Non-PO|changes","group":"All clients","scope":"Non-PO","metric":"changes","clients":25,"p25":1.13,"median":1.67,"p75":2.65},{"key":"All clients|All|touchless","group":"All clients","scope":"All","metric":"touchless","clients":25,"p25":18.3,"median":31,"p75":46.8},{"key":"All clients|All|changes","group":"All clients","scope":"All","metric":"changes","clients":25,"p25":1.64,"median":2.17,"p75":2.46},{"key":"First-year clients|All|touchless","group":"First-year clients","scope":"All","metric":"touchless","clients":10,"p25":21.7,"median":33.1,"p75":46.3},{"key":"Established clients|All|touchless","group":"Established clients","scope":"All","metric":"touchless","clients":15,"p25":15.1,"median":31,"p75":48}],"trend":[{"key":"2026-07|PO|touchless","month":"2026-07","scope":"PO","metric":"touchless","clients":22,"p25":28.8,"median":49.3,"p75":61.6},{"key":"2026-07|PO|stp","month":"2026-07","scope":"PO","metric":"stp","clients":22,"p25":20.7,"median":42.8,"p75":61},{"key":"2026-07|PO|changes","month":"2026-07","scope":"PO","metric":"changes","clients":22,"p25":1.52,"median":1.72,"p75":2.89},{"key":"2026-07|Non-PO|touchless","month":"2026-07","scope":"Non-PO","metric":"touchless","clients":22,"p25":0,"median":0.2,"p75":9.6},{"key":"2026-07|Non-PO|stp","month":"2026-07","scope":"Non-PO","metric":"stp","clients":22,"p25":0,"median":0,"p75":0.3},{"key":"2026-07|Non-PO|changes","month":"2026-07","scope":"Non-PO","metric":"changes","clients":23,"p25":1.14,"median":1.86,"p75":2.7},{"key":"2026-07|All|touchless","month":"2026-07","scope":"All","metric":"touchless","clients":23,"p25":16.1,"median":34,"p75":47.5},{"key":"2026-07|All|changes","month":"2026-07","scope":"All","metric":"changes","clients":23,"p25":1.63,"median":2.21,"p75":2.42},{"key":"2026-08|PO|touchless","month":"2026-08","scope":"PO","metric":"touchless","clients":23,"p25":32.5,"median":51.9,"p75":65.2},{"key":"2026-08|PO|stp","month":"2026-08","scope":"PO","metric":"stp","clients":23,"p25":17.6,"median":38.8,"p75":62.7},{"key":"2026-08|PO|changes","month":"2026-08","scope":"PO","metric":"changes","clients":23,"p25":1.5,"median":1.81,"p75":2.82},{"key":"2026-08|Non-PO|touchless","month":"2026-08","scope":"Non-PO","metric":"touchless","clients":25,"p25":0,"median":0.4,"p75":11.6},{"key":"2026-08|Non-PO|stp","month":"2026-08","scope":"Non-PO","metric":"stp","clients":25,"p25":0,"median":0,"p75":0.1},{"key":"2026-08|Non-PO|changes","month":"2026-08","scope":"Non-PO","metric":"changes","clients":25,"p25":0.99,"median":1.67,"p75":2.83},{"key":"2026-08|All|touchless","month":"2026-08","scope":"All","metric":"touchless","clients":25,"p25":18.5,"median":32,"p75":45.5},{"key":"2026-08|All|changes","month":"2026-08","scope":"All","metric":"changes","clients":25,"p25":1.72,"median":2.18,"p75":2.56},{"key":"2026-09|PO|touchless","month":"2026-09","scope":"PO","metric":"touchless","clients":23,"p25":36,"median":46.8,"p75":68},{"key":"2026-09|PO|stp","month":"2026-09","scope":"PO","metric":"stp","clients":23,"p25":18.1,"median":40.5,"p75":62.9},{"key":"2026-09|PO|changes","month":"2026-09","scope":"PO","metric":"changes","clients":23,"p25":1.28,"median":1.67,"p75":2.71},{"key":"2026-09|Non-PO|touchless","month":"2026-09","scope":"Non-PO","metric":"touchless","clients":24,"p25":0,"median":0.2,"p75":12.2},{"key":"2026-09|Non-PO|stp","month":"2026-09","scope":"Non-PO","metric":"stp","clients":24,"p25":0,"median":0,"p75":0.1},{"key":"2026-09|Non-PO|changes","month":"2026-09","scope":"Non-PO","metric":"changes","clients":25,"p25":0.9,"median":1.66,"p75":2.44},{"key":"2026-09|All|touchless","month":"2026-09","scope":"All","metric":"touchless","clients":25,"p25":19.7,"median":30.9,"p75":48.8},{"key":"2026-09|All|changes","month":"2026-09","scope":"All","metric":"changes","clients":25,"p25":1.58,"median":2.02,"p75":2.39},{"key":"2026-10|PO|touchless","month":"2026-10","scope":"PO","metric":"touchless","clients":23,"p25":40.4,"median":51.5,"p75":74.6},{"key":"2026-10|PO|stp","month":"2026-10","scope":"PO","metric":"stp","clients":23,"p25":24.6,"median":45.1,"p75":69.1},{"key":"2026-10|PO|changes","month":"2026-10","scope":"PO","metric":"changes","clients":23,"p25":0.97,"median":1.39,"p75":2.44},{"key":"2026-10|Non-PO|touchless","month":"2026-10","scope":"Non-PO","metric":"touchless","clients":24,"p25":0,"median":5.8,"p75":14.7},{"key":"2026-10|Non-PO|stp","month":"2026-10","scope":"Non-PO","metric":"stp","clients":24,"p25":0,"median":0,"p75":1.2},{"key":"2026-10|Non-PO|changes","month":"2026-10","scope":"Non-PO","metric":"changes","clients":25,"p25":0.82,"median":1.56,"p75":2.31},{"key":"2026-10|All|touchless","month":"2026-10","scope":"All","metric":"touchless","clients":25,"p25":24.8,"median":33.7,"p75":51},{"key":"2026-10|All|changes","month":"2026-10","scope":"All","metric":"changes","clients":25,"p25":1.37,"median":1.69,"p75":2.24}],"spread":[{"key":"PO|0","scope":"PO","order":0,"range":"Under 20%","clients":3},{"key":"PO|1","scope":"PO","order":1,"range":"20% to 39%","clients":4},{"key":"PO|2","scope":"PO","order":2,"range":"40% to 59%","clients":6},{"key":"PO|3","scope":"PO","order":3,"range":"60% and up","clients":10},{"key":"Non-PO|0","scope":"Non-PO","order":0,"range":"Under 20%","clients":19},{"key":"Non-PO|1","scope":"Non-PO","order":1,"range":"20% to 39%","clients":2},{"key":"Non-PO|2","scope":"Non-PO","order":2,"range":"40% to 59%","clients":2},{"key":"Non-PO|3","scope":"Non-PO","order":3,"range":"60% and up","clients":2},{"key":"All|0","scope":"All","order":0,"range":"Under 20%","clients":7},{"key":"All|1","scope":"All","order":1,"range":"20% to 39%","clients":9},{"key":"All|2","scope":"All","order":2,"range":"40% to 59%","clients":7},{"key":"All|3","scope":"All","order":3,"range":"60% and up","clients":2}],"iofm":[{"stage":"First-year clients","good":30,"excellent":45},{"stage":"Established clients","good":60,"excellent":75}]};
+// Set to false to remove the IOFM reference from the first-year and established chart.
+const SHOW_IOFM = true;
+
+const S = { metric: 'touchless', scope: 'PO', iofm: true };
+const scopeName = { 'PO': 'PO invoices', 'Non-PO': 'Non-PO invoices', 'All': 'All invoices' };
+const metricName = { touchless: 'Touchless', stp: 'Straight-through (STP)', changes: 'Human changes per invoice' };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const fmt = { pct: (v) => (+v).toFixed(1) + '%', int: (v) => (+v).toLocaleString('en-US'), raw: (v) => String(v) };
+const fm = (m, v) => (m === 'changes' ? (+v).toFixed(2) : (+v).toFixed(1) + '%');
+const band = (g, s, m) => DATA.bands.find((r) => r.group === g && r.scope === s && r.metric === m);
+
+function niceAxis(max, n) {
+  const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const steps = [1, 2, 2.5, 5, 10].map((k) => k * p);
+  const step = steps.find((k) => k >= raw - 1e-12) || steps[4];
+  const top = Math.ceil(max / step - 1e-9) * step;
+  const ticks = [];
+  for (let i = 0; i <= Math.round(top / step); i++) ticks.push(+(i * step).toFixed(6));
+  return { top, ticks };
+}
+function bindTips(el) {
+  const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t);
+  el.querySelectorAll('[data-tip]').forEach((n) => {
+    n.addEventListener('pointermove', (e) => {
+      t.textContent = n.getAttribute('data-tip'); t.hidden = false;
+      const r = el.getBoundingClientRect();
+      t.style.left = Math.max(0, Math.min(e.clientX - r.left + 12, r.width - t.offsetWidth - 4)) + 'px';
+      t.style.top = (e.clientY - r.top + 14) + 'px';
+    });
+    n.addEventListener('pointerleave', () => { t.hidden = true; });
+  });
+}
+function strips(el, rows, o) {
+  if (!rows.length) { el.textContent = ''; return; }
+  const w = Math.max(280, el.clientWidth), rowH = 56, labelW = Math.min(170, Math.max(104, w * 0.26)), valW = 84, axisH = 26, top = o.refs ? 22 : 4;
+  const h = top + rows.length * rowH + axisH;
+  const ax = niceAxis(o.max, w < 520 ? 3 : 5);
+  const x = (v) => labelW + (w - valW - labelW) * (v / ax.top);
+  let s = '<svg width="' + w + '" height="' + h + '" role="img" aria-label="' + o.label + '">';
+  ax.ticks.forEach((t) => {
+    s += '<line class="grid" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + top + '" y2="' + (h - axisH) + '"/>';
+    s += '<text class="tick" x="' + x(t) + '" y="' + (h - 8) + '" text-anchor="middle">' + (o.metric === 'changes' ? t : t + '%') + '</text>';
+  });
+  rows.forEach((d, i) => {
+    const name = o.name(d), mid = rowH / 2;
+    s += '<g transform="translate(0,' + (top + i * rowH) + ')"' + (o.dim && o.dim(d) ? ' opacity="0.45"' : '') + '>';
+    s += '<text class="rowlabel" x="0" y="' + (mid + 5) + '">' + name + '</text>';
+    s += '<rect class="bandfill" x="' + x(d.p25) + '" y="' + (mid - 10) + '" width="' + Math.max(4, x(d.p75) - x(d.p25)) + '" height="20" rx="4"/>';
+    s += '<rect class="medfill" x="' + (x(d.median) - 1.5) + '" y="' + (mid - 16) + '" width="3" height="32"/>';
+    s += '<text class="rowval" x="' + w + '" y="' + (mid + 5) + '" text-anchor="end">' + fm(o.metric, d.median) + '</text>';
+    if (o.refs) o.refs(d).forEach((r) => {
+      const good = r.name === 'Good';
+      s += '<line class="ref" x1="' + x(r.value) + '" x2="' + x(r.value) + '" y1="' + (mid - 20) + '" y2="' + (mid + 18) + '"/>';
+      s += '<text class="tick" x="' + (x(r.value) + (good ? -4 : 4)) + '" y="' + (mid - 24) + '" text-anchor="' + (good ? 'end' : 'start') + '">' + r.name + ' ' + r.value + '%</text>';
+    });
+    s += '<rect x="0" y="0" width="' + w + '" height="' + rowH + '" fill="transparent" data-tip="' + name + ': middle 50% ' + fm(o.metric, d.p25) + ' to ' + fm(o.metric, d.p75) + ', median ' + fm(o.metric, d.median) + ', ' + d.clients + ' clients"/>';
+    s += '</g>';
+  });
+  el.innerHTML = s + '</svg>';
+  bindTips(el);
+}
+function drawRange() {
+  const rows = ['PO', 'Non-PO', 'All'].map((sc) => band('All clients', sc, S.metric)).filter(Boolean);
+  strips($('#range'), rows, {
+    metric: S.metric,
+    max: S.metric === 'changes' ? Math.max.apply(null, rows.map((d) => d.p75)) * 1.4 : 100,
+    name: (d) => scopeName[d.scope],
+    dim: (d) => d.scope !== S.scope,
+    label: metricName[S.metric] + ' by invoice type: middle 50% of clients and median'
+  });
+}
+function drawStages() {
+  const rows = ['First-year clients', 'Established clients'].map((g) => band(g, 'All', 'touchless')).filter(Boolean);
+  const refs = SHOW_IOFM && S.iofm ? (d) => { const r = DATA.iofm.find((x) => x.stage === d.group); return r ? [{ name: 'Good', value: r.good }, { name: 'Excellent', value: r.excellent }] : []; } : null;
+  strips($('#stages'), rows, { metric: 'touchless', max: 100, name: (d) => d.group, refs: refs, label: 'Touchless across all invoices for first-year and established clients' });
+}
+function drawTrend() {
+  const el = $('#trend');
+  const rows = DATA.trend.filter((r) => r.scope === S.scope && r.metric === S.metric).sort((a, b) => (a.month < b.month ? -1 : 1));
+  if (!rows.length) { el.textContent = ''; return; }
+  const w = Math.max(280, el.clientWidth), h = 260, m = { t: 28, r: 28, b: 30, l: 46 };
+  const maxP = Math.max.apply(null, rows.map((d) => d.p75));
+  const ax = niceAxis(S.metric === 'changes' ? maxP * 1.25 : Math.min(100, Math.max(20, maxP * 1.25)), 4);
+  const x = (i) => m.l + (w - m.l - m.r) * ((i + 0.5) / rows.length);
+  const y = (v) => h - m.b - (h - m.b - m.t) * (v / ax.top);
+  let s = '<svg width="' + w + '" height="' + h + '" role="img" aria-label="Community median by month for ' + metricName[S.metric] + ', ' + scopeName[S.scope] + '">';
+  ax.ticks.forEach((t) => {
+    s += '<line class="grid" x1="' + m.l + '" x2="' + (w - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '"/>';
+    s += '<text class="tick" x="' + (m.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (S.metric === 'changes' ? t : t + '%') + '</text>';
+  });
+  const upper = rows.map((d, i) => x(i) + ',' + y(d.p75));
+  const lower = rows.map((d, i) => x(i) + ',' + y(d.p25)).reverse();
+  s += '<polygon class="area" points="' + upper.concat(lower).join(' ') + '"/>';
+  s += '<polyline class="line" points="' + rows.map((d, i) => x(i) + ',' + y(d.median)).join(' ') + '"/>';
+  rows.forEach((d, i) => {
+    const label = MONTHS[+d.month.slice(5) - 1];
+    s += '<text class="tick" x="' + x(i) + '" y="' + (h - 8) + '" text-anchor="middle">' + label + '</text>';
+    s += '<circle class="dot" cx="' + x(i) + '" cy="' + y(d.median) + '" r="5"/>';
+    s += '<text class="rowval" x="' + x(i) + '" y="' + (y(d.median) - 12) + '" text-anchor="middle">' + fm(S.metric, d.median) + '</text>';
+    s += '<circle cx="' + x(i) + '" cy="' + y(d.median) + '" r="22" fill="transparent" data-tip="' + label + ' ' + d.month.slice(0, 4) + ': median ' + fm(S.metric, d.median) + ', middle 50% ' + fm(S.metric, d.p25) + ' to ' + fm(S.metric, d.p75) + ', ' + d.clients + ' clients"/>';
+  });
+  el.innerHTML = s + '</svg>';
+  bindTips(el);
+}
+function drawSpread() {
+  const el = $('#spread');
+  const rows = DATA.spread.filter((r) => r.scope === S.scope).sort((a, b) => a.order - b.order);
+  if (!rows.length) { el.textContent = ''; return; }
+  const w = Math.max(280, el.clientWidth), rowH = 44, labelW = 112, endW = 92, h = rows.length * rowH;
+  const maxC = Math.max.apply(null, rows.map((d) => d.clients)) || 1;
+  const x = (v) => Math.max(40, w - labelW - endW) * (v / maxC);
+  let s = '<svg width="' + w + '" height="' + h + '" role="img" aria-label="Number of clients in each touchless range, ' + scopeName[S.scope] + '">';
+  rows.forEach((d, i) => {
+    const bw = Math.max(2, x(d.clients)), mid = rowH / 2;
+    s += '<g transform="translate(0,' + (i * rowH) + ')">';
+    s += '<text class="rowlabel" x="0" y="' + (mid + 5) + '">' + d.range + '</text>';
+    s += '<rect class="barfill" x="' + labelW + '" y="' + (mid - 11) + '" width="' + bw + '" height="22" rx="4"/>';
+    s += '<text class="rowval" x="' + (labelW + bw + 8) + '" y="' + (mid + 5) + '">' + d.clients + (d.clients === 1 ? ' client' : ' clients') + '</text>';
+    s += '</g>';
+  });
+  el.innerHTML = s + '</svg>';
+}
+function drawStanding() {
+  const raw = $('#yours').value.trim(), v = raw === '' ? NaN : +raw, b = band('All clients', S.scope, S.metric), out = $('#answer');
+  if (!b || !isFinite(v) || v < 0) { out.textContent = ''; return; }
+  if (S.metric === 'changes') out.textContent = v < b.p25 ? 'Fewer changes than 75% of clients' : v < b.median ? 'Fewer changes than 50% of clients' : v <= b.p75 ? 'More changes than 50% of clients' : 'More changes than 75% of clients';
+  else out.textContent = v > b.p75 ? 'Higher than 75% of clients' : v > b.median ? 'Higher than 50% of clients' : v >= b.p25 ? 'Lower than 50% of clients' : 'Lower than 75% of clients';
+}
+function fillValues() {
+  $$('[data-v]').forEach((el) => {
+    const key = el.getAttribute('data-v');
+    let v = null;
+    if (key.indexOf('totals.') === 0) v = DATA.totals[0][key.slice(7)];
+    else if (key.indexOf('band.') === 0) {
+      const rest = key.slice(5), dot = rest.lastIndexOf('.');
+      const parts = rest.slice(0, dot).split('|'), row = band(parts[0], parts[1], parts[2]);
+      v = row ? row[rest.slice(dot + 1)] : null;
+    }
+    el.textContent = v == null ? '' : (fmt[el.getAttribute('data-f')] || fmt.raw)(v);
+  });
+}
+function render() {
+  $$('.seg').forEach((b) => {
+    const on = b.dataset.scope ? b.dataset.scope === S.scope : b.dataset.metric === S.metric;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (b.dataset.scope === 'All') b.disabled = S.metric === 'stp';
+  });
+  $$('.metric-name').forEach((e) => { e.textContent = metricName[S.metric]; });
+  $$('.scope-name').forEach((e) => { e.textContent = scopeName[S.scope]; });
+  $('#unit').textContent = S.metric === 'changes' ? 'changes per invoice' : '%';
+  drawRange(); drawTrend(); drawSpread(); drawStages(); drawStanding();
+}
+$$('.seg').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.scope) S.scope = b.dataset.scope;
+  if (b.dataset.metric) S.metric = b.dataset.metric;
+  if (S.metric === 'stp' && S.scope === 'All') S.scope = 'PO';
+  render();
+}));
+$('#yours').addEventListener('input', drawStanding);
+$('#iofm').addEventListener('change', (e) => { S.iofm = e.target.checked; drawStages(); });
+if (SHOW_IOFM) { $('#iofm-wrap').hidden = false; $('#iofm-note').hidden = false; }
+$('#asof').textContent = 'Figures cover ' + DATA.period + '. Updated ' + DATA.updated + '.';
+fillValues();
+render();
+let resizeTimer = null;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 120); });
+</script>
+</body>
+</html>
